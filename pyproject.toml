@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.13.9"]
+requires = ["uv_build>=0.13.13"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -94,7 +94,7 @@ include = ["pygensuggestions"]
 
 [tool.uv]
 preview = true
-required-version = ">=0.13.9"
+required-version = ">=0.13.13"
 
 [tool.uv.build-backend]
 module-name = "pygensuggestions"
