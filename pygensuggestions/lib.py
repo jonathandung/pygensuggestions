@@ -7,7 +7,7 @@ MAX_CANDIDATE_ITEMS = 750
 """The maximum number of candidate items, past which the function always returns None."""
 
 
-def lev_dist(s, t, n, /, _=__import__('sys').maxsize):  # ruff: ignore[function-call-in-default-argument]
+def lev_dist(s, t, n, /, _=__import__('sys').maxsize):  # ruff: ignore[function-call-in-parameter-default]
     """Return the minimum of n and the (weighted) Levenshtein distance between s and t."""
     i = j = 0
     for x, y, i in zip(s, t, range(len(s))):
@@ -36,7 +36,7 @@ def lev_dist(s, t, n, /, _=__import__('sys').maxsize):  # ruff: ignore[function-
         d, m = r, _
         for i in range(a):
             g = e[i]
-            e[i] = r = min(d + sub_cost(c, s[i]), min(g, r) + 2)  # ruff: ignore[redefined-loop-name]
+            e[i] = r = min(d + sub_cost(c, s[i]), min(g, r) + 2)  # ruff: ignore[redefined-for-or-with-target]
             d, m = g, min(m, r)
         if m >= n:
             return n

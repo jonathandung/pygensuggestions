@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.13.13"]
+requires = ["uv_build>=0.13.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -7,7 +7,7 @@ test = ["pytest==9.2.0", "pytest-cov==7.1.0", "pytest-sugar==1.1.1"]
 
 [project]
 name = "pygensuggestions"
-version = "2.3.3"
+version = "2.3.4"
 authors = [{name = "Jonathan Dung", email = "jonathandung@yahoo.com"}]
 maintainers = [{name = "Jonathan Dung", email = "jonathandung@yahoo.com"}]
 description = "Generate suggestions deterministically based on mistyped input and possible targets."
@@ -22,7 +22,7 @@ Homepage = "https://github.com/jonathandung/pygensuggestions"
 Repository = "https://github.com/jonathandung/pygensuggestions.git"
 Issues = "https://github.com/jonathandung/pygensuggestions/issues"
 Download = "https://pypi.org/project/pygensuggestions/#files"
-"Release Notes" = "https://github.com/jonathandung/pygensuggestions/releases/tag/2.3.3"
+"Release Notes" = "https://github.com/jonathandung/pygensuggestions/releases/tag/2.3.4"
 
 [project.scripts]
 pygensuggestions = "pygensuggestions.__main__:main"
@@ -52,7 +52,7 @@ required_plugins = ["pytest-cov==7.1.0", "pytest-sugar==1.1.1"]
 
 [tool.ruff]
 target-version = "py38"
-required-version = ">=0.17.6"
+required-version = ">=0.17.7"
 
 [tool.ruff.analyze]
 type-checking-imports = false
@@ -61,7 +61,7 @@ type-checking-imports = false
 quote-style = "single"
 
 [tool.ruff.lint]
-ignore = ["blank-lines-after-function-or-class", "blank-lines-top-level", "complex-structure", "docstring-missing-exception", "docstring-missing-returns", "implicit-return-value", "incorrect-blank-line-before-class", "line-too-long", "missing-blank-line-after-summary", "missing-copyright-notice", "missing-newline-at-end-of-file", "missing-trailing-comma", "missing-whitespace-around-arithmetic-operator", "missing-whitespace-around-bitwise-or-shift-operator", "multi-line-summary-second-line", "print", "too-few-spaces-before-inline-comment", "undocumented-public-function"]
+ignore = ["missing-blank-lines-after-top-level-definition", "missing-blank-lines-before-top-level-definition", "complex-structure", "undocumented-raised-exception", "missing-docstring-returns-section", "implicit-return-value", "incorrect-blank-line-before-class-docstring", "line-too-long", "incorrect-blank-line-after-docstring-summary", "missing-copyright-notice", "missing-newline-at-end-of-file", "missing-trailing-comma", "missing-whitespace-around-arithmetic-operator", "missing-whitespace-around-bitwise-or-shift-operator", "multiline-docstring-summary-on-first-line", "print", "too-few-spaces-before-inline-comment", "undocumented-public-function"]
 select = ["ALL"]
 preview = true
 typing-extensions = false
@@ -94,7 +94,7 @@ include = ["pygensuggestions"]
 
 [tool.uv]
 preview = true
-required-version = ">=0.13.13"
+required-version = ">=0.13.14"
 
 [tool.uv.build-backend]
 module-name = "pygensuggestions"

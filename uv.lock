@@ -326,7 +326,7 @@ wheels = [
 
 [[package]]
 name = "pygensuggestions"
-version = "2.3.3"
+version = "2.3.4"
 source = { editable = "." }
 
 [package.dev-dependencies]

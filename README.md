@@ -10,15 +10,15 @@ of Python.
 ## Quickstart
 
 ```bash
-uv pip install pygensuggestions==2.3.3 # uv
+uv pip install pygensuggestions==2.3.4 # uv
 uv pip install git+https://github.com/jonathandung/pygensuggestions.git # from repo
-pip install pygensuggestions==2.3.3 # pip
-conda install -c conda-forge pygensuggestions==2.3.3 # conda: method 1
+pip install pygensuggestions==2.3.4 # pip
+conda install -c conda-forge pygensuggestions==2.3.4 # conda: method 1
 conda config --add channels conda-forge
 conda config --set channel_priority strict
-conda install pygensuggestions==2.3.3 # conda: method 2
-pipx install pygensuggestions==2.3.3 # pipx
-pipenv install pygensuggestions=2.3.3 # pipenv
+conda install pygensuggestions==2.3.4 # conda: method 2
+pipx install pygensuggestions==2.3.4 # pipx
+pipenv install pygensuggestions=2.3.4 # pipenv
 ```
 
 ## Usage
