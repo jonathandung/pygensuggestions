@@ -23,7 +23,7 @@ jobs:
     - run: uv audit
     - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1
     - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
-    - uses: jonathandung/check-empty@83f176d1255ed31da4bccdcb7a6d834b192914b8
+    - uses: jonathandung/check-empty@1ae38691f645858a4a7ea1bfb3f364776cf04085
       with:
         filenames: pygensuggestions/py.typed
     - run: uv run --group test --python 3.15 -m pytest -vv --cov-report xml
