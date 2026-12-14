@@ -7,12 +7,13 @@ Do read through the source code if you are curious, but note that the main logic
 from pygensuggestions import lib
 
 __all__ = ('suggest',)
-__version__ = '2.3.4'
+__version__ = '3.0.0'
 
 
 def suggest(z, i, /, *, skip_identical=True, respect_bounds=True):
     """Return the closest match from the candidates given a list of candidate strings and a target string.
-    Pass skip_identical=False to allow the function to return the target string if it is present in the candidates, and respect_bounds=False to disable the limits on the number of candidate items and the length of the target string (may cause unexpected behaviour).
+    Pass skip_identical=False to allow the function to return the target string if it is present in the candidates.
+    Pass respect_bounds=False to disable the limits on the type of the list of candidates, the number of candidate items and the length of the target string.
     """
     if respect_bounds and type(z) is not list:
         m = 'candidates must be a list'

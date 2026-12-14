@@ -10,15 +10,15 @@ of Python.
 ## Quickstart
 
 ```bash
-uv pip install pygensuggestions==2.3.4 # uv
+uv pip install pygensuggestions==3.0.0 # uv
 uv pip install git+https://github.com/jonathandung/pygensuggestions.git # from repo
-pip install pygensuggestions==2.3.4 # pip
-conda install -c conda-forge pygensuggestions==2.3.4 # conda: method 1
+pip install pygensuggestions==3.0.0 # pip
+conda install -c conda-forge pygensuggestions==3.0.0 # conda: method 1
 conda config --add channels conda-forge
 conda config --set channel_priority strict
-conda install pygensuggestions==2.3.4 # conda: method 2
-pipx install pygensuggestions==2.3.4 # pipx
-pipenv install pygensuggestions=2.3.4 # pipenv
+conda install pygensuggestions==3.0.0 # conda: method 2
+pipx install pygensuggestions==3.0.0 # pipx
+pipenv install pygensuggestions=3.0.0 # pipenv
 ```
 
 ## Usage
@@ -80,16 +80,18 @@ in the list.
 
 ## What does this library do?
 
-This library provides a faithful translation of that sophisticated deterministic engine
+This library provides a faithful and correct translation of that deterministic engine
 to pure Python, along with a simple command-line interface to call this core function
 from the shell. It is incredibly simple and custom wrappers should be built upon it for
 it to really shine. In this context, "deterministic" is sensitive to the order in which
 items appear in the sequence.
 
-It also boasts maximum portability. It supports Python 3.8 and above out-of-the-box,
-and is implementation-agnostic. It also can take any sized iterable of candidates,
-which can be `str` or `bytes` as long as it is consistent with the type of the target,
-as opposed to typical implementations that only accept sequences.
+It also boasts maximum portability. It supports Python 3.8 and above out-of-the-box.
+It also can take any sized iterable of candidates, which can be `str` or `bytes` as
+long as it is consistent with the type of the target, as opposed to typical
+implementations that may only accept sequences of `str`. (Since the default behaviour
+follows the actual behaviour of `_suggestions._generate_suggestions`, which raises on
+non-lists, you must explicitly pass `respect_bounds=False`.)
 
 The two functions used to assist in the implementation, `lev_dist` and `sub_cost`, are
 exposed in the `lib` submodule.
@@ -98,24 +100,16 @@ exposed in the `lib` submodule.
 
 Indeed, alternatives to this module exist. Their shortfalls are detailed below.
 
-The `_suggestions` module itself is, of course, a contender. However, it only accepts
-strict instances of `list` for the first argument, and both arguments cannot have
-`bytes`. Though it is the fastest because it is written in C, it is not public and not
-available on older Python versions.
+The `_suggestions` module itself is, of course, a contender. Though it is the fastest
+because it is written in C, it is not public and not available on older Python versions.
 
 `difflib` is more potent and configurable, but it serves a different purpose and
 outputs in a different format. It is not as fast as this for the specific purpose we
 target.
 
 While the `traceback` module does implement this in pure Python as a fallback, it is
-again in the form of an unstable, private function, and is not available on all
-versions of Python.
-
-I have yet to find modules on the Python Package Index providing comparable
-functionality to this module. It is not to say they are too simple; in
-fact, the algorithms used may be overkill for some, or wrapped in unrelated logic. The
-routine actually used by CPython, the reference implementation
-of Python, is likely only accessible with such transparency here.
+again in the form of an private function, and is not available on all versions of
+Python.
 
 ## Situations in which `suggest` returns `None`
 
