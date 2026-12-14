@@ -8,23 +8,18 @@ MAX_CANDIDATE_ITEMS = 750
 
 
 def lev_dist(s, t, n, /, _=__import__('sys').maxsize):  # ruff: ignore[function-call-in-parameter-default]
-    """Return the minimum of n and the (weighted) Levenshtein distance between s and t."""
+    """Return the minimum of n+1 and the (weighted) Levenshtein distance between s and t."""
+    a, b = map(len, (s, t))
     i = j = 0
-    for x, y, i in zip(s, t, range(len(s))):
-        if x != y:
-            break
-    else:
+    while b > i < a and s[i] == t[i]:
         i += 1
     f = slice(i, None)
-    s, t = s[f], t[f]
-    for x, y, j in zip(reversed(s), reversed(t), range(1, len(s) + 1)):
-        if x != y:
-            break
-    else:
+    s, t, a, b = s[f], t[f], a - i, b - i
+    while b > j < a and s[~j] == t[~j]:
         j += 1
-    f = slice(-j)
-    s, t = s[f], t[f]
-    a, b = map(len, (s, t))
+    if j:
+        f = slice(-j)
+        s, t, a, b = s[f], t[f], a - j, b - j
     if not a <= MAX_STRING_SIZE >= b:  # pragma: no cover
         return n
     if not (a and b):

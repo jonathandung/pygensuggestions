@@ -20,7 +20,7 @@ hooks = [{id = "betterleaks"}]
 
 [[repos]]
 repo = "https://github.com/jonathandung/check-empty"
-rev = "v4.2.0"
+rev = "v4.2.1"
 hooks = [{id = "check-empty", files = '^pygensuggestions/py\.typed$'}]
 
 [[repos]]

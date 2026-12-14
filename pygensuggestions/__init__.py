@@ -14,10 +14,11 @@ def suggest(z, i, /, *, skip_identical=True, respect_bounds=True):
     """Return the closest match from the candidates given a list of candidate strings and a target string.
     Pass skip_identical=False to allow the function to return the target string if it is present in the candidates, and respect_bounds=False to disable the limits on the number of candidate items and the length of the target string (may cause unexpected behaviour).
     """
+    if respect_bounds and type(z) is not list:
+        m = 'candidates must be a list'
+        raise TypeError(m)
     b = x = len(i)
-    if respect_bounds and (
-        len(z) >= lib.MAX_CANDIDATE_ITEMS or x > lib.MAX_STRING_SIZE
-    ):
+    if respect_bounds and (len(z) > lib.MAX_CANDIDATE_ITEMS or x > lib.MAX_STRING_SIZE):
         return
     s = None
     for c in z:
@@ -27,6 +28,8 @@ def suggest(z, i, /, *, skip_identical=True, respect_bounds=True):
             return c
         m = min((len(c) + x) // 3 + 1, b - 1)
         d = lib.lev_dist(i, c, m)
-        if m != d < b:
+        if d > m:
+            continue
+        if s is None or d < b:
             s, b = c, d
     return s
