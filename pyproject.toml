@@ -3,7 +3,7 @@ requires = ["uv_build>=0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-test = ["pytest==9.2.0", "pytest-cov==7.1.0", "pytest-sugar==1.1.1"]
+dev = ["pytest==9.2.0", "pytest-cov==7.1.0", "pytest-sugar==1.1.1"]
 
 [project]
 name = "pygensuggestions"
@@ -101,4 +101,4 @@ module-name = "pygensuggestions"
 module-root = ""
 
 [tool.uv.dependency-groups]
-test = {requires-python = ">=3.10"}
+dev = {requires-python = ">=3.10"}
